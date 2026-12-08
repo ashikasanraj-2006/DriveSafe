@@ -1,0 +1,51 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+**/application.properties
+**/application-*.properties
+
+# Java / Spring Boot
+target/
+*.class
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Python environment
+.env/
+
+# Logs and generated files
+*.log
+
+# IDE
+.idea/
+.vscode/
