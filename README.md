@@ -1,87 +1,178 @@
-# DriveSafe - AI-Powered Driver Safety Assistance System
+# DriveSafe – Real-Time Driver Safety Monitoring System
 
-DriveSafe is an end-to-end driver safety and drowsiness detection application featuring a **React (Vite)** frontend and a **Spring Boot (Java 21/24 + MySQL)** backend.
+DriveSafe is an end-to-end driver safety application designed to improve road safety through real-time driver monitoring and drowsiness detection. The system uses computer vision to monitor driver alertness and provides emergency alerts when potentially dangerous situations are detected.
+
+The project combines a React frontend, Spring Boot backend, MySQL database, and Python-based drowsiness detection using OpenCV and MediaPipe.
+
+## Technologies Used
+
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+
+### Backend
+- Java 21
+- Spring Boot
+- Spring Security
+- Spring Data JPA
+- JWT Authentication
+- Maven
+
+### Database
+- MySQL
+
+### Drowsiness Detection
+- Python
+- OpenCV
+- MediaPipe
+- Eye Aspect Ratio (EAR)
 
 ## Project Structure
 
-```
-drivesafe/
-├── backend/                  # Spring Boot backend application
-│   ├── src/main/java/com/drivesafe/
-│   │   ├── config/           # Security & CORS configuration
-│   │   ├── controller/       # Auth, User, Monitoring & Alert controllers
-│   │   ├── dto/              # Request & Response DTOs
-│   │   ├── entity/           # JPA Entities (User, Session, Events, Alerts, Contacts)
-│   │   ├── repository/       # Spring Data JPA repositories
-│   │   ├── security/         # JWT Authentication Filter & Service
-│   │   └── service/          # AuthService, MonitoringService, NotificationService
-│   ├── src/main/resources/
-│   │   └── application.properties # Database connection & app configuration
-│   └── pom.xml
-├── src/                      # React frontend application
-│   ├── assets/               # Images and icons
-│   ├── pages/                # Login, Signup, Dashboard, Monitoring
+```text
+DriveSafe/
+│
+├── backend/
+│   ├── src/
+│   │   └── main/
+│   │       └── java/com/drivesafe/
+│   │           ├── config/
+│   │           ├── controller/
+│   │           ├── dto/
+│   │           ├── entity/
+│   │           ├── exception/
+│   │           ├── repository/
+│   │           ├── security/
+│   │           └── service/
+│   ├── pom.xml
+│   └── mvnw
+│
+├── python_detector/
+│   ├── drowsiness_detector.py
+│   ├── requirements.txt
+│   └── README.md
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   ├── pages/
 │   ├── services/
-│   │   └── api.js            # Unified API service communicating with Spring Boot
 │   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
 │   └── main.jsx
+│
 ├── package.json
-└── vite.config.js
+├── package-lock.json
+├── vite.config.js
+└── README.md
 ```
 
----
+## Key Features
+
+- Real-time driver monitoring
+- Drowsiness detection using Computer Vision
+- Eye Aspect Ratio (EAR)-based eye monitoring
+- User registration and login
+- JWT-based authentication
+- Driver monitoring dashboard
+- Monitoring session management
+- Emergency alert generation
+- Emergency contact notifications
+- Backend API integration
 
 ## Prerequisites
 
-1. **MySQL Server** (running on port 3306 with database `drivesafe_db`)
-2. **Java 21+** (JDK installed)
-3. **Node.js** (v18+)
+Make sure the following are installed:
 
----
+1. Node.js (v18 or later)
+2. Java JDK 21 or later
+3. MySQL Server
+4. Python 3
+5. Git
 
-## How to Run
+## Installation and Setup
 
-### 1. Start the Backend Server (Spring Boot)
+### 1. Clone the Repository
 
-From project root:
 ```bash
-# Build the backend jar
-npm run backend:build
-
-# Start the Spring Boot backend on port 8080
-npm run backend:start
+git clone https://github.com/ashikasanraj-2006/DriveSafe.git
+cd DriveSafe
 ```
 
-Or run directly from the `backend/` directory:
+### 2. Frontend Setup
+
+Install the required dependencies:
+
 ```bash
-cd backend
-.\mvnw.cmd spring-boot:run
+npm install
 ```
 
-The backend starts at `http://localhost:8080`.
+Start the development server:
 
-### 2. Start the Frontend (React + Vite)
-
-From the project root:
 ```bash
 npm run dev
 ```
 
-The frontend will run at `http://localhost:5173`.
+Frontend will be available at:
 
----
+```text
+http://localhost:5173
+```
 
-## Key Features & Connected API Endpoints
+### 3. Backend Setup
 
-### 🔐 Authentication & Profile
-- **Registration**: `POST /api/auth/register` (creates user & primary emergency contact)
-- **Login**: `POST /api/auth/login` (generates JWT bearer token)
-- **User Profile**: `GET /api/users/me` (loads user profile and emergency contact details)
+Configure your MySQL database and application credentials locally.
 
-### 🚗 Real-Time Driver Monitoring Lifecycle
-- **Start Session**: `POST /api/monitoring/start` (initiates active monitoring session in database)
-- **Drowsiness Event**: `POST /api/monitoring/drowsiness` (records drowsiness event and begins buzzer countdown)
-- **Driver Alarm Response**: `POST /api/monitoring/events/{eventId}/respond` (records driver response and silences alarm)
-- **Emergency Alert Escalation**: `POST /api/alerts/emergency` or `POST /api/monitoring/events/{eventId}/critical` (creates emergency alert and logs emergency SMS/call notifications for emergency contacts)
-- **Stop Session**: `POST /api/monitoring/{sessionId}/stop` (marks session completed with session statistics)
+Navigate to the backend directory:
 
+```bash
+cd backend
+```
+
+Run the Spring Boot application:
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+Backend will be available at:
+
+```text
+http://localhost:8080
+```
+
+### 4. Python Detector Setup
+
+Navigate to the Python detector directory:
+
+```bash
+cd python_detector
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the detection module:
+
+```bash
+python drowsiness_detector.py
+```
+
+## Security Configuration
+
+- Configure database credentials locally.
+- Use a secure JWT secret.
+- Configure notification credentials if Twilio integration is required.
+- Do not upload passwords, API tokens, or other sensitive credentials to GitHub.
+
+## Project Objective
+
+The main objective of DriveSafe is to support safer driving by monitoring driver alertness in real time, detecting signs of drowsiness, and triggering appropriate alerts to help reduce the risk of road accidents.
